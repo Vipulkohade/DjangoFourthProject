@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+
+{% block title %}Sub Admin Pannel{% endblock title %}
+
+{% block heading %}{% endblock heading %}
+
+{% block content %}
+
+    <div class="d-flex flex-column flex-shrink-0 p-3 text-white" 
+        style="width: 240px; min-height: auto; background: #047ef0;">
+                
+                <div class="text-center mb-4">
+                    <img src="{% static 'images/profile.jpg' %}" 
+                        alt="Profile"
+                        class="rounded-circle mb-2 shadow"
+                        width="100" height="100"
+                        style="object-fit: cover; border: 3px solid #fff;">
+                    <h5 class="fw-bold">Administrator</h5>
+                </div>
+            <hr>
+            
+            <ul class="nav nav-pills flex-column mb-auto">
+                <b>
+                    <li class="nav-item">
+                        <a href="{% url 'student_enquiry' %}" class="nav-link text-white">Add Students</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'student_enquiry_table' %}" class="nav-link text-white">Student enquiries</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'staff_login' %}" class="nav-link text-danger fw-bold"> Logout</a>
+                    </li>
+                </b>
+            </ul>
+    </div>
+
+<!-- Sidebar End -->
+
+
+<!-- Dashboard Start -->
+
+    <div  class="content p-4" style="background: #f8f9fa; min-height: 100vh;"> <!-- Dashboard Content <div> Start -->
+
+        <div class="text-center mb-4">
+            <img src="{% static 'images/pp_logo.png' %}" 
+                alt="Programmers Point Logo"
+                class="mb-2"
+                width="250"
+                style="object-fit: contain;">
+            <h4 class="fw-bold text-primary">Administrator Dashboard</h4>
+        </div>
+
+        {% if show_student_enquiry %}
+            <div class="card shadow mt-4 border-0">
+                <div class="card-header bg-danger text-white fw-bold ">Student Enquiry Table</div>
+                <div class="card-body" style=" max-width: auto; max-height:auto;">
+
+            
+                    {% if data %}
+                
+                        <div class="table-responsive"
+                            style=" max-width: 1190px; max-height: 400px; overflow-y: auto; overflow-x: auto; white-space: nowrap;">
+                            <table class="table table-striped table-hover align-middle">
+                                <thead class="table-danger">
+                                    <tr>
+                                        <!-- Personal Details Start -->
+                                        <th><b>Id</b></th>
+                                        <th><b>Name</b></th>
+                                        <th><b>Father's Name</b></th>
+                                        <th><b>DOB</b></th>
+                                        <th><b>Gender</b></th>
+                                        <!-- Personal Details End -->
+
+                                        <!-- Contact Details Start -->
+                                        <th><b>Email</b></th>
+                                        <th><b>Number</b></th>
+                                        <th><b>Countryd</b></th>
+                                        <th><b>State</b></th>
+                                        <th><b>City</b></th>
+                                        <th><b>Address</b></th>
+                                        <th><b>Pincode</b></th>
+                                        <!-- Contact Details End -->
+                                        
+                                        <!-- Education Details Start -->
+                                        <th><b>Education</b></th>
+                                        <th><b>School</b></th>
+                                        <th><b>University</b></th>    
+                                        <th><b>Collage</b></th>
+                                        <!-- Education Details End -->
+
+                                        <!-- Status Details Start -->
+                                        <th><b>Status</b></th>
+                                        <!-- Status Details End -->
+
+                                        <!-- Enquiry Details Start -->
+                                        <th><b>Enquiry Course</b></th>
+                                        <!-- Enquiry Details End -->
+
+                                        <!-- Documents Details Start -->
+                                        <th><b>Aadhar Card</b></th>
+                                        <th><b>Pan Card</b></th>
+                                        <!-- Documents Details End -->
+
+                                        <!-- Meeting Status Start -->
+                                        <th><b>Meeting Status</b></th>
+                                        <th><b>Meeting Action</b></th>
+                                        <!-- Meeting Status End --> 
+
+                                        <!-- Action Start-->
+                                        <th><b>Delete</b></th>
+                                        <!-- Action End --> 
+
+                                    </tr>
+                                </thead>
+                                <tbody id="employeeTable">
+                                    {% for user in data %}
+                                    <tr>
+                                        <!-- Personal Details Start -->
+                                        <td>{{user.id}}</td>
+                                        <td>{{user.name}}</td>
+                                        <td>{{user.father_name}}</td>
+                                        <td>{{user.dob}}</td>
+                                        <td>{{user.gender}}</td>
+                                        <!-- Personal Details End -->
+
+                                        <!-- Contact Details Start -->
+                                        <td>{{user.email}}</td>
+                                        <td>{{user.number}}</td>
+                                        <td>{{user.country}}</td>
+                                        <td>{{user.state}}</td>
+                                        <td>{{user.city}}</td>
+                                        <td>{{user.address}}</td>
+                                        <td>{{user.pincode}}</td>
+                                        <!-- Contact Details End -->
+
+                                        <!-- Education Details Start -->
+                                        <td>{{user.education}}</td>
+                                        <td>{{user.school}}</td>
+                                        <td>{{user.university}}</td>
+                                        <td>{{user.collage}}</td>
+                                        <!-- Education Details End -->
+
+                                        <!-- Professional Details -->
+                                        <td>{{user.status}}</td>
+                                        <!-- Professional End -->
+
+
+                                        <!-- Enquiry Details Start-->
+                                        <td>{{user.course}}</td>
+                                        <!-- Enquiry Details End-->
+
+
+                                        <!-- Documents Start -->
+                                        <td>
+                                            {% if user.aadhar %}
+                                            <img src="{{ user.aadhar.url }}" width="60" height="60" class="rounded shadow">
+                                            {% else %}
+                                            No Image
+                                            {% endif %}
+                                        </td>
+                                        <td>{% if user.pan %}
+                                            <img src="{{ user.pan.url }}" width="60" height="60" class="rounded shadow">
+                                            {% else %}
+                                            No Image
+                                            {% endif %}
+                                        </td>
+                                        <!-- Documents End -->
+
+                                        <!-- Director's Meeting Start-->
+                                        <td class="text-center">
+                                            <!-- For Showing Status -->
+                                            {% if user.director_meeting %}
+                                            <span class="badge bg-success">Yes</span>
+                                            {% else %}
+                                            <span class="badge bg-danger">No</span>
+                                            {% endif %}
+                                            <!-- For Showing Status -->
+                                        </td>
+                                        <!-- Document Details End -->
+
+
+                                        <!-- Action Details Start -->
+                                        <td class="text-center">
+                                            {% if user.director_meeting %}
+                                            <a href="{% url 'deactivate_student_enquiry' user.id %}"  class="btn btn-danger">No</a>
+                                            {% else %}
+                                            <a href="{% url 'activate_student_enquiry' user.id %}" class="btn btn-success">Yes</a>
+                                            {% endif %}
+                                        </td>
+                                        <!-- Director's Meeting End-->
+
+                                        <td>
+                                            <a href="{% url 'Delete_student_enquiry' user.id %}"
+                                                onclick="return confirm('Are you sure you want to delete ?');"
+                                                class="btn btn-sm btn-danger">Delete</a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% endif %}
+ 
+                </div>
+            </div>
+        {% endif %}
+
+<!-- -------------------------------------------------------------------------------------------------------------------------------------------------------------------->
+
+    </div> <!-- Dashboard Content <div> Start -->
+    
+    
+
+{% endblock content %}

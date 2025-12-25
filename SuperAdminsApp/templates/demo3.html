@@ -1,0 +1,52 @@
+{% extends "home/base_page.html" %}
+{% load static %}
+{% block title %} Trainer Dashboard {% endblock title %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/administrator.css'%}">
+    <!-- Bootstrap Datepicker & Timepicker CSS -->
+    <link rel="stylesheet" 
+          href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css">
+
+    <link rel="stylesheet" 
+          href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-timepicker/0.5.2/css/bootstrap-timepicker.min.css">
+
+{% endblock extra_css %}
+
+{% block sidebar %}
+    {% include "sidebar/trainer_sidebar.html" %}
+{% endblock %}
+
+
+{% block content %}
+
+   
+{% comment %}
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h4>Welcome {{Trainer}}</h4>
+        <h4>Trainer </h4>
+        <!--Adding Class Details-->
+        <a href="{% url 'classAdd' %}" class="role-btn btn btn-primary mt-2" data-bs-toggle="collapse" 
+           data-bs-target="#AddClassForm" aria-controls="AddClassForm">Add Class</a>
+
+        <!-- Class form -->
+        <a href="#" 
+        class="role-btn btn btn-primary mt-2" 
+           data-bs-toggle="collapse" 
+           data-bs-target="#ClassDetailsPanel"
+           aria-controls="ClassDetailsPanel" 
+            aria-expanded="false" >
+           Class Details    
+        </a>
+
+        <!-- Log Out -->
+    <a href="{% url 'stafflogin' %}" class="role-btn btn btn-primary mt-2">Log Out</a>
+    </div> <!-- Sidebar End--> {% endcomment %}
+
+    
+
+
+{% endblock content %}
+
+
